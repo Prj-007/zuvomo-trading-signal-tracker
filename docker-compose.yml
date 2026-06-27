@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: zuvomo-signals-postgres
+    environment:
+      POSTGRES_DB: zuvomo_signals
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - zuvomo_signals_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d zuvomo_signals"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  zuvomo_signals_data:
